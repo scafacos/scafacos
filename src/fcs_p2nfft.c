@@ -206,10 +206,10 @@ FCSResult fcs_p2nfft_tune(
     return fcs_result_create(FCS_ERROR_WRONG_ARGUMENT, __func__,
         "Nonperiodic dims require box vector that are orthognonal to all box vectors of periodic dims.");
 
-//   if(periodic_dims(periodicity) == 1)
-//     if(!nonperiodic_box_lengths_are_equal(fcs_norm(a), fcs_norm(b), fcs_norm(c), periodicity))
-//       return fcs_result_create(FCS_ERROR_WRONG_ARGUMENT, fnc_name,
-//           "The p2nfft method currently depends on equal nonperiodic box lengths with 1d-periodic boundary conditions.");
+  /* No restriction on the lengths of the nonperiodic box vectors is needed for 1d-periodic
+   * boundary conditions: in this case only radial far-field regularization is supported,
+   * and ifcs_p2nfft_tune() scales all nonperiodic dims by the same factor
+   * (box_scales[t] = diagonal / (0.5 - epsB)), see lib/p2nfft/tune.c. */
 
   /* Call the p2nfft solver's tuning routine */
   result = ifcs_p2nfft_tune(handle->method_context, periodicity,
