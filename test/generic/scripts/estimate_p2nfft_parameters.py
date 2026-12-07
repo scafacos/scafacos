@@ -621,7 +621,7 @@ conf += "pnfft_direct,1," if args.direct else "pnfft_direct,0,"
 intpol_order = "3"
 conf += "p2nfft_intpol_order,"+ intpol_order +","
 conf += "pnfft_intpol_order,"+ intpol_order +","
-conf += "pnfft_grad_ik,0,"
+conf += "pnfft_diff_ik,0,"
 conf += "p2nfft_k_cut,"+ str(kc) +"," if args.kspace_ball else ""
 conf += "p2nfft_ignore_field,1," if args.ignore_field else ""
 
