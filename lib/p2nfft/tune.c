@@ -2347,7 +2347,10 @@ static fcs_pnfft_complex* malloc_and_precompute_regkern_hat_2dp_and_1dp(
   scale /= volume_of_periodic_dims(box_a, box_b, box_c, periodicity);
   scale2 = scale;
 
-  /* this works only for equal nonperiodic box lengths */
+  /* h is the common scaling of all nonperiodic dims. This requires box_scales[t] to be equal
+   * for all nonperiodic t, which holds for radial far-field regularization (the only one
+   * allowed for 1d- and 2d-periodic boundary conditions): there box_scales[t] = diagonal / (0.5 - epsB)
+   * independent of the individual box lengths, see ifcs_p2nfft_tune(). */
   fcs_float h=0.0;
   for(fcs_int t=0; t<3; t++)
     if(!periodicity[t])
